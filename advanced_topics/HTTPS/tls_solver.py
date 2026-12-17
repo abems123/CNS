@@ -16,7 +16,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-PCAP = sys.argv[1] if len(sys.argv) > 1 else "challenge.pcap"
+PCAP = sys.argv[1] if len(sys.argv) > 1 else "advanced_topics/HTTPS/challenge.pcap"
 
 def reassemble(pkts):
     segs = {}
